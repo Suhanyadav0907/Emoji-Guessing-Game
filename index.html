@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Emoji Guessing Game 🎯</h1>
+            <p class="subtitle">Guess words, movies or objects using emojis!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-box">
+                <span class="label">Score:</span>
+                <span id="score" class="value">0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Level:</span>
+                <span id="level" class="value">Easy</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Time:</span>
+                <span id="timer" class="value">30</span>
+            </div>
+        </div>
+
+        <div id="instructions" class="instructions">
+            <h2>📖 How to Play</h2>
+            <ul>
+                <li>Look at the emojis displayed on the screen</li>
+                <li>Type your guess in the input box</li>
+                <li>Click "Submit" or press Enter to check your answer</li>
+                <li>You have 30 seconds per round</li>
+                <li>Click "Skip" if you want to move to the next question</li>
+                <li>Select difficulty level before starting the game</li>
+            </ul>
+            <div class="difficulty-selector">
+                <h3>Select Difficulty:</h3>
+                <button class="difficulty-btn active" data-level="easy">Easy</button>
+                <button class="difficulty-btn" data-level="medium">Medium</button>
+                <button class="difficulty-btn" data-level="hard">Hard</button>
+            </div>
+            <button id="startBtn" class="btn btn-primary">Start Game</button>
+        </div>
+
+        <div id="gameArea" class="game-area hidden">
+            <div class="emoji-display" id="emojiDisplay">
+                🎬🦁👑
+            </div>
+            <div class="hint" id="hint">Category: Movie</div>
+            
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="guessInput" 
+                    placeholder="Type your guess here..."
+                    autocomplete="off"
+                />
+                <button id="submitBtn" class="btn btn-submit">Submit</button>
+                <button id="skipBtn" class="btn btn-skip">Skip</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+            <div id="streak" class="streak">Streak: <span id="streakCount">0</span> 🔥</div>
+        </div>
+
+        <div id="gameResult" class="game-result hidden">
+            <h2 id="resultTitle">Game Over!</h2>
+            <p id="resultMessage">Your final score: <span id="finalScore">0</span></p>
+            <p id="highScoreDisplay"></p>
+            <div class="result-buttons">
+                <button id="restartBtn" class="btn btn-primary">Play Again</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset Score</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
